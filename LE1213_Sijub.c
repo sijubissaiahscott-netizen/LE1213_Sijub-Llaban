@@ -1,0 +1,66 @@
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    int numStudents, age;
+    char name[50], course[60];
+
+    printf("        STUDENT RECORD DATABASE SYSTEM       \n");
+    
+
+    printf("How many students do you want to record? ");
+    scanf("%d", &numStudents);
+    getchar(); 
+
+    
+    fp = fopen("student_records.txt", "w");
+    
+    if (fp == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    
+    for (int i = 1; i <= numStudents; i++) {
+        printf("\n--- Student %d ---\n", i);
+
+        printf("Enter Name: ");
+        fgets(name, sizeof(name), stdin);
+
+        printf("Enter Age: ");
+        scanf("%d", &age);
+        getchar();
+
+        printf("Enter Course: ");
+        fgets(course, sizeof(course), stdin);
+
+        fprintf(fp, "Student %d\n", i);
+        fprintf(fp, "Name: %s", name);
+        fprintf(fp, "Age: %d\n", age);
+        fprintf(fp, "Course: %s\n", course);
+        fprintf(fp, "--------------------------\n\n");
+    }
+
+    fclose(fp);
+    
+    printf("\nStudent database successfully saved to student_records.txt!\n");
+
+    
+    printf("\n\n========== Reading Student Database ==========\n\n");
+    fp = fopen("student_records.txt", "r");
+
+    if (fp == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    char line[150];
+    while (fgets(line, sizeof(line), fp)) {
+        printf("%s", line);
+    }
+    fclose(fp);
+
+    printf("    End of Student Records Display\n");
+    
+    return 0;
+}
